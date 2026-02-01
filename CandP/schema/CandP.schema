@@ -1,0 +1,163 @@
+namespace CandP2
+
+Chunk(文本块): EntityType
+     properties:
+        content(内容): Text
+          index: TextAndVector
+        chapter(章节): Text
+          index: Text
+        page(页码): Text
+
+Person(人物): EntityType
+     properties:
+        name(姓名): Text
+          index: TextAndVector
+        fullName(全名): Text
+          index: TextAndVector
+        alias(别名): Text
+          index: Text
+        description(描述): Text
+          index: TextAndVector
+        role(角色): Text
+          index: Text
+        occupation(职业): Text
+          index: Text
+        age(年龄): Text
+        socialStatus(社会地位): Text
+          index: Text
+     relations:
+        knows(认识): Person
+        relatedTo(相关): Person
+        livesAt(居住于): Location
+        worksAt(工作于): Location
+        visits(访问): Location
+
+Location(地点): EntityType
+     properties:
+        name(名称): Text
+          index: TextAndVector
+        description(描述): Text
+          index: TextAndVector
+        address(地址): Text
+          index: Text
+        city(城市): Text
+          index: Text
+        type(类型): Text
+          index: Text
+     relations:
+        locatedIn(位于): Location
+        near(附近): Location
+
+Event(事件): EventType
+     properties:
+        subject(主体): Person
+        participants(参与者): Person
+          constraint: MultiValue
+        time(时间): Date
+        location(地点): Location
+        objects(相关物品): Object
+          constraint: MultiValue
+        thoughts(相关思想): Thought
+          constraint: MultiValue
+        abstract(摘要): Text
+          index: TextAndVector
+        type(事件类型): Text
+          index: Text
+        chapter(章节): Text
+          index: Text
+        significance(重要性): Text
+          index: Text
+
+Concept(概念): EntityType
+     properties:
+        name(名称): Text
+          index: TextAndVector
+        description(描述): Text
+          index: TextAndVector
+        type(类型): Text
+          index: Text
+        philosophicalContext(哲学背景): Text
+          index: TextAndVector
+     relations:
+        relatedConcept(相关概念): Concept
+        exemplifiedBy(例证): Person
+        discussedBy(讨论者): Person
+
+Object(物品): EntityType
+     properties:
+        name(名称): Text
+          index: TextAndVector
+        description(描述): Text
+          index: TextAndVector
+        type(类型): Text
+          index: Text
+        significance(重要性): Text
+          index: TextAndVector
+     relations:
+        ownedBy(拥有者): Person
+        usedBy(使用者): Person
+        locatedAt(位置): Location
+
+Date(日期): EntityType
+     properties:
+        date(日期): Text
+          index: Text
+        description(描述): Text
+          index: TextAndVector
+        relativeTime(相对时间): Text
+          index: Text
+
+Quote(引文): EntityType
+     properties:
+        content(内容): Text
+          index: TextAndVector
+        speaker(说话者): Person
+        context(上下文): Text
+          index: TextAndVector
+        chapter(章节): Text
+          index: Text
+        significance(重要性): Text
+          index: Text
+
+Thought(思想): EntityType
+     properties:
+        content(内容): Text
+          index: TextAndVector
+        thinker(思考者): Person
+        type(类型): Text
+          index: Text
+        chapter(章节): Text
+          index: Text
+     relations:
+        relatedToConcept(相关概念): Concept
+
+Symbol(象征): EntityType
+     properties:
+        name(名称): Text
+          index: TextAndVector
+        description(描述): Text
+          index: TextAndVector
+        meaning(含义): Text
+          index: TextAndVector
+        appearsIn(出现于): Text
+          index: Text
+     relations:
+        representedBy(代表): Object
+        associatedWith(关联): Person
+        relatedToConcept(相关概念): Concept
+
+Conflict(冲突): EventType
+     properties:
+        subject(主体): Person
+        participants(参与者): Person
+          constraint: MultiValue
+        type(类型): Text
+          index: Text
+        description(描述): Text
+          index: TextAndVector
+        resolution(解决): Text
+          index: TextAndVector
+        chapter(章节): Text
+          index: Text
+
+
